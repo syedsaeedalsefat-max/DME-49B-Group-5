@@ -92,8 +92,8 @@ function BracketModel({
         <meshStandardMaterial color="#1E293B" metalness={0.5} roughness={0.7} />
       </mesh>
 
-      <Html position={[-0.22, vertLen + 0.2, -0.3]} center distanceFactor={6}>
-        <div className="whitespace-nowrap rounded border border-slate-600 bg-[#0B1220]/90 px-2 py-0.5 text-[11px] font-semibold text-slate-200 shadow">
+      <Html position={[-0.35, vertLen + 0.18, 0]} center>
+        <div className="pointer-events-none whitespace-nowrap rounded border border-slate-600 bg-[#0B1220]/90 px-2 py-0.5 text-[10px] font-semibold text-slate-200 shadow">
           Fixed Bulkhead
         </div>
       </Html>
@@ -101,11 +101,11 @@ function BracketModel({
       {/* Vertical L-bracket plate (150 x 120 x t mm) */}
       <mesh position={[t / 2, vertLen / 2, 0]} castShadow receiveShadow>
         <boxGeometry args={[t, vertLen, width]} />
-        <meshStandardMaterial color={plateColor} metalness={0.65} roughness={0.35} />
+        <meshStandardMaterial color={plateColor} metalness={0.55} roughness={0.35} />
       </mesh>
 
-      <Html position={[t + 0.08, vertLen * 0.72, -width / 2 - 0.12]} center distanceFactor={6}>
-        <div className="whitespace-nowrap rounded border border-slate-500/60 bg-[#0B1220]/90 px-2 py-0.5 text-[11px] font-semibold text-slate-200 shadow">
+      <Html position={[-0.3, vertLen * 0.55, width / 2 + 0.25]} center>
+        <div className="pointer-events-none whitespace-nowrap rounded border border-slate-500/60 bg-[#0B1220]/90 px-2 py-0.5 text-[10px] font-semibold text-slate-200 shadow">
           Vertical Plate (150&times;120&times;{thicknessMm} mm)
         </div>
       </Html>
@@ -120,12 +120,12 @@ function BracketModel({
           receiveShadow
         >
           <boxGeometry args={[seg.segLen + 0.004, t, width]} />
-          <meshStandardMaterial color={plateColor} metalness={0.65} roughness={0.35} />
+          <meshStandardMaterial color={plateColor} metalness={0.55} roughness={0.35} />
         </mesh>
       ))}
 
-      <Html position={[horizLen * 0.45, -0.22 + midDrop, width / 2 + 0.14]} center distanceFactor={6}>
-        <div className="whitespace-nowrap rounded border border-slate-500/60 bg-[#0B1220]/90 px-2 py-0.5 text-[11px] font-semibold text-slate-200 shadow">
+      <Html position={[horizLen * 0.42, -0.28 + midDrop, width / 2 + 0.2]} center>
+        <div className="pointer-events-none whitespace-nowrap rounded border border-slate-500/60 bg-[#0B1220]/90 px-2 py-0.5 text-[10px] font-semibold text-slate-200 shadow">
           Horizontal Plate (200&times;120&times;{thicknessMm} mm)
         </div>
       </Html>
@@ -141,8 +141,8 @@ function BracketModel({
           >
             <meshStandardMaterial color="#38BDF8" metalness={0.5} roughness={0.4} />
           </mesh>
-          <Html position={[0.38, 0.38 + t, -0.22]} center distanceFactor={6}>
-            <div className="whitespace-nowrap rounded border border-sky-400/60 bg-[#0B1220]/90 px-2 py-0.5 text-[11px] font-semibold text-sky-300 shadow">
+          <Html position={[0.42, 0.45 + t, -0.25]} center>
+            <div className="pointer-events-none whitespace-nowrap rounded border border-sky-400/60 bg-[#0B1220]/90 px-2 py-0.5 text-[10px] font-semibold text-sky-300 shadow">
               Gusset Reinforcement
             </div>
           </Html>
@@ -157,8 +157,8 @@ function BracketModel({
           <meshStandardMaterial color={brassColor} metalness={0.75} roughness={0.28} />
         </mesh>
 
-        <Html position={[0, -0.18, width / 2 + 0.12]} center distanceFactor={6}>
-          <div className="whitespace-nowrap rounded border border-amber-500/50 bg-[#0B1220]/90 px-2 py-0.5 text-[11px] font-semibold text-amber-300 shadow">
+        <Html position={[0.28, -0.08, width / 2 + 0.16]} center>
+          <div className="pointer-events-none whitespace-nowrap rounded border border-amber-500/50 bg-[#0B1220]/90 px-2 py-0.5 text-[10px] font-semibold text-amber-300 shadow">
             Load Patch (50&times;120 mm)
           </div>
         </Html>
@@ -175,8 +175,8 @@ function BracketModel({
           <meshStandardMaterial color="#F59E0B" metalness={0.85} roughness={0.2} />
         </mesh>
 
-        <Html position={[0, 1.05, 0]} center distanceFactor={6}>
-          <div className="whitespace-nowrap rounded border border-amber-500/60 bg-[#0B1220]/95 px-2.5 py-1 text-[11px] font-bold text-amber-300 shadow-lg">
+        <Html position={[0, 1.05, 0]} center>
+          <div className="pointer-events-none whitespace-nowrap rounded border border-amber-500/60 bg-[#0B1220]/95 px-2.5 py-0.5 text-[11px] font-bold text-amber-300 shadow-lg">
             Oil Filter {loadN.toLocaleString()} N
           </div>
         </Html>
@@ -209,16 +209,17 @@ export function BracketScene({
         </span>
       </div>
 
-      <div className="h-[360px] w-full flex-1 lg:h-full">
+      <div className="h-[420px] w-full sm:h-[480px] lg:h-[540px]">
         <Canvas
           shadows
-          camera={{ position: [2.4, 1.6, 2.8], fov: 42 }}
+          camera={{ position: [2.8, 1.9, 3.4], fov: 40 }}
           dpr={[1, 2]}
         >
           <color attach="background" args={['#080E1A']} />
-          <ambientLight intensity={0.55} />
-          <directionalLight position={[4, 6, 4]} intensity={1.3} castShadow />
-          <directionalLight position={[-3, 2, -3]} intensity={0.4} color="#38BDF8" />
+          <ambientLight intensity={0.75} />
+          <hemisphereLight args={['#E2E8F0', '#1E293B', 0.6]} />
+          <directionalLight position={[4, 6, 4]} intensity={1.4} castShadow />
+          <directionalLight position={[-3, 2, -3]} intensity={0.5} color="#38BDF8" />
 
           <BracketModel
             loadN={loadN}
@@ -228,8 +229,8 @@ export function BracketScene({
             isCritical={isCritical}
           />
 
-          <gridHelper args={[6, 12, '#1E293B', '#111A2E']} position={[0, -0.55, 0]} />
-          <OrbitControls makeDefault enableDamping dampingFactor={0.08} />
+          <gridHelper args={[6, 12, '#334155', '#1E293B']} position={[0, -0.55, 0]} />
+          <OrbitControls target={[0, 0.2, 0]} makeDefault enableDamping dampingFactor={0.08} />
         </Canvas>
       </div>
     </section>
